@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stephen Kappa, MD — Urologic Surgeon & Healthcare Leader</title>
+    <meta name="description" content="Stephen Kappa, MD is a board-certified urologic surgeon and Market President of The Urology Group in Cincinnati, Ohio. Dedicated to advancing urologic care and improving lives.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #1a2332;
+            --navy-light: #243044;
+            --gold: #c9a55c;
+            --gold-light: #dfc088;
+            --cream: #faf8f5;
+            --white: #ffffff;
+            --gray-100: #f7f7f7;
+            --gray-200: #e8e8e8;
+            --gray-500: #6b7280;
+            --gray-700: #374151;
+            --gray-900: #111827;
+            --font-serif: 'Playfair Display', Georgia, serif;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-sans);
+            color: var(--gray-900);
+            line-height: 1.6;
+            background: var(--white);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            background: rgba(26, 35, 50, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 0 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .nav-logo {
+            font-family: var(--font-serif);
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--white);
+            text-decoration: none;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-logo span { color: var(--gold); }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--gold); }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 2px;
+            background: var(--white);
+            transition: 0.3s;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: var(--navy);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 55%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--navy-light) 0%, var(--navy) 100%);
+            clip-path: polygon(15% 0, 100% 0, 100% 100%, 0% 100%);
+        }
+
+        .hero-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-text { padding: 2rem 0; }
+
+        .hero-tag {
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-title {
+            font-family: var(--font-serif);
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--white);
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.15rem;
+            font-weight: 300;
+            color: rgba(255,255,255,0.7);
+            line-height: 1.8;
+            margin-bottom: 2.5rem;
+            max-width: 500px;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 2.5rem;
+            background: var(--gold);
+            color: var(--navy);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            transition: all 0.3s;
+        }
+
+        .hero-cta:hover {
+            background: var(--gold-light);
+            transform: translateY(-2px);
+        }
+
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 420px;
+            height: auto;
+            object-fit: cover;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+        }
+
+        /* Credential Bar */
+        .credentials {
+            background: var(--cream);
+            padding: 3rem 2rem;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .credentials-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            flex-wrap: wrap;
+        }
+
+        .credential-item {
+            text-align: center;
+        }
+
+        .credential-value {
+            font-family: var(--font-serif);
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        .credential-label {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--gray-500);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-top: 0.25rem;
+        }
+
+        /* Sections */
+        section {
+            padding: 6rem 2rem;
+        }
+
+        .section-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-tag {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: var(--font-serif);
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        /* About */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-top: 3rem;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+
+        .about-text p {
+            color: var(--gray-700);
+            font-size: 1.05rem;
+            line-height: 1.9;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Expertise */
+        .expertise {
+            background: var(--navy);
+            color: var(--white);
+        }
+
+        .expertise .section-title { color: var(--white); }
+
+        .expertise-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .expertise-card {
+            background: var(--navy-light);
+            padding: 2.5rem 2rem;
+            border-left: 3px solid var(--gold);
+            transition: transform 0.3s;
+        }
+
+        .expertise-card:hover { transform: translateY(-4px); }
+
+        .expertise-card h3 {
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            margin-bottom: 0.75rem;
+            color: var(--white);
+        }
+
+        .expertise-card p {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.6);
+            line-height: 1.7;
+        }
+
+        /* Leadership */
+        .leadership-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .leadership-card {
+            padding: 2.5rem;
+            background: var(--cream);
+            border-bottom: 3px solid var(--gold);
+        }
+
+        .leadership-card h3 {
+            font-family: var(--font-serif);
+            font-size: 1.3rem;
+            color: var(--navy);
+            margin-bottom: 0.75rem;
+        }
+
+        .leadership-card p {
+            color: var(--gray-700);
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        /* Family / Beyond Medicine */
+        .beyond {
+            background: var(--cream);
+        }
+
+        .beyond-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-top: 3rem;
+        }
+
+        .beyond-text p {
+            color: var(--gray-700);
+            font-size: 1.05rem;
+            line-height: 1.9;
+            margin-bottom: 1.5rem;
+        }
+
+        .beyond-image img {
+            width: 100%;
+            height: auto;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+
+        /* Contact */
+        .contact {
+            background: var(--navy);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .contact .section-title { color: var(--white); }
+
+        .contact-subtitle {
+            color: rgba(255,255,255,0.6);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            line-height: 1.8;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            border: 1px solid rgba(255,255,255,0.2);
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .contact-link:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--gray-900);
+            padding: 2rem;
+            text-align: center;
+        }
+
+        footer p {
+            color: var(--gray-500);
+            font-size: 0.8rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-inner {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding-top: 100px;
+            }
+
+            .hero::before { display: none; }
+
+            .hero-title { font-size: 2.5rem; }
+
+            .hero-subtitle { margin: 0 auto 2rem; }
+
+            .hero-image { order: -1; }
+
+            .hero-image img { max-width: 280px; }
+
+            .credentials-inner { gap: 2rem; }
+
+            .about-grid,
+            .beyond-grid,
+            .leadership-grid { grid-template-columns: 1fr; }
+
+            .expertise-grid { grid-template-columns: 1fr; }
+
+            .section-title { font-size: 2rem; }
+
+            .nav-links { display: none; }
+
+            .hamburger { display: flex; }
+
+            .nav-links.active {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: var(--navy);
+                padding: 2rem;
+                gap: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+    <div class="nav-inner">
+        <a href="#" class="nav-logo">Stephen <span>Kappa</span>, MD, MBA</a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#about">About</a></li>
+            <li><a href="#expertise">Expertise</a></li>
+            <li><a href="#leadership">Leadership</a></li>
+            <li><a href="#beyond">Family</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('active')">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+    <div class="hero-inner">
+        <div class="hero-text">
+            <div class="hero-tag">Urologic Surgeon, MD, MBA<br>Physician Leader</div>
+            <h1 class="hero-title">Advancing Care.<br>Improving Lives.</h1>
+            <p class="hero-subtitle">Board-certified urologic surgeon and Market President of The Urology Group — the largest urology practice in Cincinnati, Ohio. Dedicated to clinical excellence and physician leadership.</p>
+            <a href="#contact" class="hero-cta">Get in Touch →</a>
+        </div>
+        <div class="hero-image">
+            <img src="photo2-headshot.jpg" alt="Dr. Stephen Kappa, MD — Urologic Surgeon">
+        </div>
+    </div>
+</section>
+
+<!-- Credentials Bar -->
+<div class="credentials">
+    <div class="credentials-inner">
+        <div class="credential-item">
+            <div class="credential-value">Market President</div>
+            <div class="credential-label">The Urology Group</div>
+        </div>
+        <div class="credential-item">
+            <div class="credential-value">Board Certified</div>
+            <div class="credential-label">Urology</div>
+        </div>
+        <div class="credential-item">
+            <div class="credential-value">The Specialty Alliance</div>
+            <div class="credential-label">Partner Network</div>
+        </div>
+        <div class="credential-item">
+            <div class="credential-value">13+</div>
+            <div class="credential-label">Years in Practice</div>
+        </div>
+    </div>
+</div>
+
+<!-- About -->
+<section id="about">
+    <div class="section-inner">
+        <div class="section-tag">About</div>
+        <h2 class="section-title">Surgeon. Leader. Servant.</h2>
+        <div class="about-grid">
+            <div class="about-image">
+                <img src="photo1.jpg" alt="Dr. Stephen Kappa at The Urology Group">
+            </div>
+            <div class="about-text">
+                <p>Dr. Stephen Kappa is a board-certified urologic surgeon, Market President, and member of the Board of Directors at The Urology Group in Cincinnati, Ohio — one of the largest and most respected urology practices in the country and a key partner in <a href="https://thespecialtyalliance.com" target="_blank" style="color: var(--gold);">The Specialty Alliance</a> network.</p>
+                <p>A graduate of Yale University (B.A. Political Science) and the Vanderbilt University School of Medicine, Dr. Kappa completed his residency in urologic surgery at Vanderbilt University Medical Center. He also holds an MBA from Vanderbilt, bringing a combination of clinical expertise and business acumen to innovative physician leadership.</p>
+                <p>Certified by the American Board of Urology and licensed in the state of Ohio, Dr. Kappa combines technical surgical excellence with a patient-first philosophy. His leadership is rooted in faith, integrity, and an unwavering commitment to advancing the standard of care.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Expertise -->
+<section id="expertise" class="expertise">
+    <div class="section-inner">
+        <div class="section-tag">Clinical Expertise</div>
+        <h2 class="section-title">Comprehensive Urologic Care</h2>
+        <div class="expertise-grid">
+            <div class="expertise-card">
+                <h3>Minimally Invasive Surgery</h3>
+                <p>State-of-the-art robotic and laparoscopic approaches that prioritize patient outcomes, faster recovery, and reduced complications.</p>
+            </div>
+            <div class="expertise-card">
+                <h3>Men's Health</h3>
+                <p>Specialized care for BPH, erectile dysfunction, testosterone management, and other conditions affecting men's quality of life.</p>
+            </div>
+            <div class="expertise-card">
+                <h3>Urologic Oncology</h3>
+                <p>Diagnosis and surgical management of cancers of the kidney, bladder, prostate, and other urologic organs.</p>
+            </div>
+            <div class="expertise-card">
+                <h3>Kidney Stones</h3>
+                <p>Advanced treatment and prevention strategies for nephrolithiasis, including minimally invasive surgical techniques and metabolic evaluation.</p>
+            </div>
+            <div class="expertise-card">
+                <h3>General Urology</h3>
+                <p>Comprehensive diagnosis and treatment across the full scope of urologic conditions for men and women of all ages.</p>
+            </div>
+            <div class="expertise-card">
+                <h3>Preventive Care</h3>
+                <p>Proactive screening, patient education, and long-term wellness strategies to keep patients healthy for years to come.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Leadership -->
+<section id="leadership">
+    <div class="section-inner">
+        <div class="section-tag">Leadership</div>
+        <h2 class="section-title">Leading with Purpose</h2>
+        <div class="leadership-grid">
+            <div class="leadership-card">
+                <h3>Market President — The Urology Group</h3>
+                <p>As Market President, Dr. Kappa leads strategic direction for Cincinnati's premier urology practice. He oversees clinical operations, physician recruitment, and organizational growth while maintaining a hands-on surgical practice.</p>
+            </div>
+            <div class="leadership-card">
+                <h3>Vision for Healthcare</h3>
+                <p>Stephen believes the future of healthcare requires physician leaders who combine clinical credibility with business acumen. He champions innovation, operational efficiency, and a relentless focus on the patient experience.</p>
+            </div>
+            <div class="leadership-card">
+                <h3>Community Engagement</h3>
+                <p>A committed advocate for public health education, Dr. Kappa regularly engages with local media and community organizations to raise awareness about urologic health — including kidney stone prevention and men's health screenings.</p>
+            </div>
+            <div class="leadership-card">
+                <h3>Physician Leadership</h3>
+                <p>Stephen mentors the next generation of physician leaders, fostering a culture where clinical excellence and servant leadership go hand in hand. He leads by example — in the OR and in the boardroom.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Beyond Medicine -->
+<section id="beyond" class="beyond">
+    <div class="section-inner">
+        <div class="section-tag">Beyond Medicine</div>
+        <h2 class="section-title">Faith. Family. Finish Lines.</h2>
+        <div class="beyond-grid">
+            <div class="beyond-text">
+                <p>Before anything else, Stephen is a man of faith, a husband to Ariel, and a father to three children — Dietrich, Josephine, and Boden. Family is his foundation and his first priority.</p>
+                <p>Stephen's interests include exploring Cincinnati's vibrant food scene, reading political history and theology, and triathlon training. As an Ironman 70.3 finisher, he brings the same discipline and grit from the race course into his surgical practice and leadership.</p>
+                <p>Stephen believes that stewarding your health, your family, and your calling well isn't about balance — it's about intentional prioritization, every single day.</p>
+            </div>
+            <div class="beyond-image">
+                <img src="ironman-finish.jpg" alt="Stephen Kappa after completing Ironman 70.3 Oregon with his family - 'My Daddy is an Ironman!'">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="contact">
+    <div class="section-inner">
+        <div class="section-tag">Connect</div>
+        <h2 class="section-title">Get in Touch</h2>
+        <p class="contact-subtitle">For patient appointments, professional inquiries, or speaking engagements — reach out through the channels below.</p>
+        <div class="contact-links">
+            <a href="https://www.urologygroup.com/schedule-an-appointment/" target="_blank" class="contact-link">📅 Schedule Appointment Online</a>
+            <a href="https://www.urologygroup.com/physician/stephen-kappa/" target="_blank" class="contact-link">👨‍⚕️ My Physician Profile</a>
+            <a href="tel:5138417400" class="contact-link">📞 Call: (513) 841-7400</a>
+            <a href="https://www.urologygroup.com/all-locations/" target="_blank" class="contact-link">📍 Find a Location</a>
+            <a href="https://www.linkedin.com/in/stephen-kappa-md-mba-77403449/" target="_blank" class="contact-link">💼 LinkedIn</a>
+            <a href="https://twitter.com/stephenkappa" target="_blank" class="contact-link">𝕏 (formerly Twitter)</a>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <p>&copy; 2026 Stephen Kappa, MD. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
